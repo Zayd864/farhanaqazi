@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farhana Qazi — Scholar · Speaker · Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF7;--paper-2:#F1F0EA;--card:#FFFFFF;
+    --ink:#1B1A17;--ink-soft:#48453D;--muted:#827E74;
+    --navy:#1E2A44;--navy-soft:#33456A;--navy-tint:#ECEFF5;
+    --gold:#A67C3C;--gold-soft:#C29A50;
+    --line:rgba(27,26,23,.12);--line-2:rgba(27,26,23,.07);
+    --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    --pad:clamp(1.5rem,6vw,7rem);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;overflow-x:hidden}
+  ::selection{background:var(--navy);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:1.4rem}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+  h2.display{font-size:clamp(2.3rem,5vw,4rem)}
+  p{max-width:60ch}
+
+  .section{padding:clamp(4.5rem,10vw,8.5rem) var(--pad)}
+  .section.alt{background:var(--paper-2)}
+  .inner{max-width:1240px;margin:0 auto}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.15rem var(--pad);transition:background .5s,padding .5s,box-shadow .5s}
+  nav.scrolled{background:rgba(250,250,247,.88);backdrop-filter:blur(14px);padding:.7rem var(--pad);box-shadow:0 1px 0 var(--line-2)}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .brand svg{width:30px;height:30px;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:2.2rem}
+  .nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);position:relative;padding:.2rem 0}
+  .nav-links a:not(.btic)::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold);transition:width .35s}
+  .nav-links a:not(.btic):hover::after{width:100%}
+  .btic{border:1px solid var(--navy);color:var(--navy)!important;padding:.5rem 1.1rem;border-radius:2px;transition:background .35s,color .35s}
+  .btic:hover{background:var(--navy);color:var(--paper)!important}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+  .nav-toggle span{width:24px;height:2px;background:var(--ink)}
+
+  /* hero */
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:8rem var(--pad) 5rem;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--paper) 55%)}
+  .hero-mandala{position:absolute;right:-6%;top:44%;transform:translateY(-50%);width:min(56vw,640px);opacity:.07;pointer-events:none}
+  .hero-inner{max-width:1240px;margin:0 auto;width:100%;position:relative;z-index:2}
+  .hero h1{font-size:clamp(3.2rem,9.5vw,7.8rem);font-weight:500;line-height:.96;letter-spacing:-.02em;margin-bottom:1.6rem}
+  .hero h1 .it{font-style:italic;font-weight:400;color:var(--navy)}
+  .hero-lead{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,2rem);font-weight:400;font-style:italic;line-height:1.4;color:var(--ink-soft);max-width:30ch;margin-bottom:2.4rem}
+  .hero-sub{font-size:1.02rem;max-width:52ch;color:var(--muted);margin-bottom:3rem;line-height:1.7}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .btn-solid{background:var(--navy);color:var(--paper);font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.8rem;border-radius:2px;transition:transform .3s,background .3s;border:none;cursor:pointer;display:inline-block}
+  .btn-solid:hover{background:var(--navy-soft);transform:translateY(-2px)}
+  .btn-ghost{font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:.95rem .4rem;position:relative}
+  .btn-ghost::after{content:'';position:absolute;left:.4rem;right:.4rem;bottom:.55rem;height:1px;background:var(--gold);transform:scaleX(.5);transform-origin:left;transition:transform .35s}
+  .btn-ghost:hover::after{transform:scaleX(1)}
+  .scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;color:var(--muted)}
+  .scroll-cue span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+  .scroll-cue .line{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* featured */
+  .featured{background:var(--paper-2);padding:3rem var(--pad);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .featured-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:clamp(1rem,4vw,3.5rem);flex-wrap:wrap;justify-content:center}
+  .featured .lbl{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .featured .marks{display:flex;flex-wrap:wrap;gap:clamp(1rem,3.5vw,2.8rem);justify-content:center;align-items:center}
+  .featured .marks span{font-family:var(--serif);font-size:1.28rem;font-weight:500;color:var(--ink-soft);opacity:.62;transition:opacity .3s,color .3s}
+  .featured .marks span:hover{opacity:1;color:var(--navy)}
+
+  /* books coverflow */
+  .books-head{text-align:center;max-width:640px;margin:0 auto}
+  .books-head p{margin:1rem auto 0;color:var(--muted)}
+  .cf-wrap{position:relative;margin-top:3.5rem}
+  .cf-stage{position:relative;height:clamp(340px,44vw,470px);perspective:1700px;transform-style:preserve-3d}
+  .cf-item{position:absolute;left:50%;top:50%;width:clamp(178px,23vw,262px);transform:translate(-50%,-50%);transition:transform .55s cubic-bezier(.25,.7,.25,1),opacity .5s;cursor:pointer}
+  .cf-item:not(.active) .cover{filter:brightness(.94) saturate(.94)}
+  .cover{aspect-ratio:2/3;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 30px 60px -22px rgba(27,26,23,.42),0 6px 16px rgba(27,26,23,.18);display:flex;flex-direction:column;background:#222}
+  .cf-item.active .cover{box-shadow:0 44px 80px -26px rgba(30,42,68,.5),0 10px 24px rgba(27,26,23,.22)}
+  .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6}
+  .cover .gl{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.16),transparent 42%);z-index:7;pointer-events:none}
+  /* cover recreations */
+  .rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12% 9%;z-index:2}
+  .rc .ca{font-family:var(--serif);color:#fff;font-size:.72rem;letter-spacing:.08em;margin-top:auto}
+  .rc-secrets{background:linear-gradient(180deg,#d9e8f3 0%,#a9cbe4 33%,#4c80ac 60%,#213f61 100%)}
+  .rc-secrets .arch{width:74%;margin-bottom:6%}
+  .rc-secrets .tt{font-family:var(--serif);color:#183050;font-weight:600;font-size:clamp(.85rem,2.5vw,1.08rem);line-height:1;letter-spacing:.01em}
+  .rc-secrets .ss{font-family:var(--serif);color:#20456b;font-size:.5rem;letter-spacing:.05em;margin-top:5%}
+  .rc-secrets .seal{width:30%;margin:8% 0 auto}
+  .rc-untold{background:linear-gradient(175deg,#3f93a6 0%,#2f7f93 40%,#1b5566 100%);justify-content:center}
+  .rc-untold .u1{font-family:var(--serif);font-style:italic;color:#e9c877;font-size:clamp(1rem,3vw,1.4rem);line-height:1}
+  .rc-untold .u2{font-family:var(--serif);color:#fff;font-size:clamp(.66rem,2vw,.86rem);letter-spacing:.08em;margin-top:4%}
+  .rc-untold .ca{margin-top:auto}
+  .rc-untold .aw{color:rgba(255,255,255,.85);font-size:.46rem;letter-spacing:.06em;margin-top:3%}
+  .rc-kashmir{background:linear-gradient(180deg,#22503c 0%,#173a2c 55%,#0c1f18 100%);justify-content:flex-start}
+  .rc-kashmir .kt{font-family:var(--serif);color:#fff;font-weight:600;font-size:clamp(.95rem,2.9vw,1.35rem);line-height:1.02;letter-spacing:.02em;margin-top:auto}
+  .rc-kashmir .kp{color:rgba(255,255,255,.8);font-size:.5rem;letter-spacing:.14em;text-transform:lowercase;font-style:italic;font-family:var(--serif);margin:2% 0 6%}
+  .rc-kashmir svg.mtn{position:absolute;left:0;right:0;bottom:0;width:100%}
+  .rc-kashmir .moon{position:absolute;top:26%;left:50%;transform:translateX(-50%);width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f3e6c4,#e7c98a)}
+  .rc-invisible{background:#0f0c0d;justify-content:center;background-image:radial-gradient(circle at 20% 18%,rgba(200,170,110,.14) 0 2px,transparent 2px),radial-gradient(circle at 60% 30%,rgba(200,170,110,.1) 0 2px,transparent 2px),radial-gradient(circle at 40% 60%,rgba(200,170,110,.12) 0 2px,transparent 2px),radial-gradient(circle at 80% 72%,rgba(200,170,110,.1) 0 2px,transparent 2px);background-size:24px 24px,30px 30px,22px 22px,28px 28px}
+  .rc-invisible .it2{font-family:var(--serif);color:#d6314b;font-weight:600;font-size:clamp(1.1rem,3.4vw,1.6rem);line-height:.98;letter-spacing:.02em}
+  .rc-invisible .is{color:#fff;font-size:.5rem;letter-spacing:.09em;margin-top:6%;line-height:1.3}
+  .rc-invisible .ca{margin-top:auto}
+
+  .cf-nav{position:absolute;top:clamp(170px,22vw,235px);z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,transform .3s;box-shadow:0 8px 20px -6px rgba(27,26,23,.16)}
+  .cf-nav svg{width:18px;height:18px}
+  .cf-nav:hover{background:var(--navy);color:var(--paper);transform:scale(1.06)}
+  .cf-nav.prev{left:max(1%,calc(50% - 620px))}
+  .cf-nav.next{right:max(1%,calc(50% - 620px))}
+  .cf-dots{display:flex;gap:.55rem;justify-content:center;margin-top:1.8rem}
+  .cf-dot{width:8px;height:8px;border-radius:50%;background:var(--line);border:none;cursor:pointer;padding:0;transition:background .3s,width .3s}
+  .cf-dot.active{background:var(--gold);width:22px;border-radius:4px}
+  .cf-detail{max-width:600px;margin:2.6rem auto 0;text-align:center;min-height:170px}
+  .cf-detail .m{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.9rem}
+  .cf-detail h3{font-size:clamp(1.8rem,3.6vw,2.4rem);color:var(--navy);font-weight:500;margin-bottom:1rem;line-height:1.08}
+  .cf-detail p{color:var(--ink-soft);margin:0 auto 1.7rem}
+
+  /* pull quote */
+  .quote{background:var(--navy-tint);padding:clamp(5rem,12vw,9rem) var(--pad);text-align:center}
+  .quote-inner{max-width:900px;margin:0 auto}
+  .quote .mark{font-family:var(--serif);font-size:5rem;line-height:0;color:var(--gold);opacity:.5;display:block;height:2.2rem}
+  .quote blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.9rem,4.8vw,3.3rem);line-height:1.28;color:var(--navy);letter-spacing:-.01em}
+  .quote cite{display:block;margin-top:2.4rem;font-family:var(--sans);font-style:normal;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .quote cite b{color:var(--gold);font-weight:600}
+
+  /* biography */
+  .bio-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:start}
+  .bio-photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--navy);box-shadow:0 30px 60px -28px rgba(27,26,23,.45)}
+  .bio-photo::before{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.14);z-index:3;pointer-events:none;margin:10px}
+  .bio-photo img{width:100%;height:100%;object-fit:cover}
+  .bio-photo.noimg::after{content:'FQ';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--gold-soft);background:radial-gradient(circle at 50% 38%,var(--navy-soft),var(--navy))}
+  .bio-body .lead{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.38;font-weight:400;color:var(--ink);margin-bottom:1.6rem}
+  .bio-body p{color:var(--ink-soft);margin-bottom:1.15rem}
+  .bio-body .sig{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold);margin-top:1.4rem}
+  .honors{margin-top:clamp(3rem,6vw,4.5rem)}
+  .honors .hh{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+  .honors-list{border-top:1px solid var(--line);columns:2;column-gap:3rem}
+  .honors-list .ax{padding:.9rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+  .honors-list .ax b{font-weight:600;display:block;color:var(--ink);font-size:.96rem;line-height:1.25}
+  .honors-list .ax span{font-size:.82rem;color:var(--muted)}
+
+  /* writing */
+  .wr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem}
+  .wr-card{background:var(--card);border:1px solid var(--line-2);border-radius:4px;padding:1.8rem 1.6rem;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+  .wr-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+  .wr-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(27,26,23,.22);border-color:transparent}
+  .wr-card:hover::before{transform:scaleY(1)}
+  .wr-src{font-size:.67rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.4rem}
+  .wr-card h3{font-size:1.42rem;font-weight:500;line-height:1.14;color:var(--ink)}
+  .wr-more{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:1.4rem;display:flex;align-items:center;gap:.4rem;transition:gap .3s,color .3s}
+  .wr-card:hover .wr-more{color:var(--navy);gap:.7rem}
+
+  /* essays */
+  .ess-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;margin-top:3.5rem}
+  .ess{display:flex;justify-content:space-between;gap:1.4rem;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .ess .txt h3{font-size:1.38rem;color:var(--ink);font-weight:500;margin-bottom:.35rem;transition:color .3s;line-height:1.16}
+  .ess .txt p{font-size:.9rem;color:var(--muted);max-width:46ch}
+  .ess:hover .txt h3{color:var(--navy)}
+  .ess .arw{color:var(--gold);flex-shrink:0;font-size:1.1rem;transition:transform .3s}
+  .ess:hover .arw{transform:translateX(4px)}
+
+  /* faq */
+  .faq-list{max-width:840px;margin:3.5rem auto 0}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{width:100%;text-align:left;background:none;border:none;padding:1.5rem 0;font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.6rem);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;transition:color .3s}
+  .faq-q:hover{color:var(--navy)}
+  .faq-q .ic{color:var(--gold);transition:transform .35s;font-size:1.7rem;line-height:1;flex-shrink:0}
+  .faq-item.open .faq-q .ic{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .faq-a p{padding:0 0 1.6rem;color:var(--ink-soft);max-width:74ch;font-size:1rem}
+
+  /* speaking */
+  .speaking .inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  .speaking h2{margin-bottom:1.6rem}
+  .speaking .sp-body p{margin-bottom:1.2rem;color:var(--ink-soft)}
+  .sp-list{display:flex;flex-direction:column}
+  .sp-list .row{display:flex;align-items:center;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+  .sp-list .row .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+  .sp-cta{margin-top:2.4rem}
+
+  /* newsletter */
+  .news{text-align:center}
+  .news .inner{max-width:640px}
+  .news .kk{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--gold);margin-bottom:.6rem}
+  .news h2{margin-bottom:1rem}
+  .news p{margin:0 auto 2.2rem;color:var(--ink-soft)}
+  .news-form{display:flex;gap:.6rem;max-width:440px;margin:0 auto;flex-wrap:wrap}
+  .news-form input{flex:1;min-width:200px;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:2px;font-family:var(--sans);font-size:.95rem;background:var(--card);color:var(--ink)}
+  .news-form input:focus{outline:none;border-color:var(--gold)}
+  .news-form button{background:var(--navy);color:var(--paper);border:none;padding:.9rem 1.7rem;border-radius:2px;font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+  .news-form button:hover{background:var(--navy-soft)}
+  .news .fine{font-size:.76rem;color:var(--muted);margin-top:1.1rem}
+
+  /* footer */
+  footer{background:var(--navy);color:var(--paper);padding:clamp(3.5rem,8vw,5.5rem) var(--pad) 2.5rem}
+  .foot-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2.5rem}
+  .foot-brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:#fff}
+  .foot-brand svg{width:34px;height:34px}
+  .foot-nav{display:flex;gap:2.2rem;flex-wrap:wrap}
+  .foot-nav a{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,250,247,.8);transition:color .3s}
+  .foot-nav a:hover{color:var(--gold-soft)}
+  .socials{display:flex;gap:.9rem;margin-top:1.2rem}
+  .socials a{width:36px;height:36px;border:1px solid rgba(250,250,247,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+  .socials a:hover{border-color:var(--gold-soft);background:rgba(194,154,80,.16)}
+  .socials svg{width:16px;height:16px;fill:rgba(250,250,247,.85)}
+  .foot-bottom{max-width:1240px;margin:3rem auto 0;padding-top:1.6rem;border-top:1px solid rgba(250,250,247,.16);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.78rem;color:rgba(250,250,247,.55)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .hero .stagger{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero .stagger:nth-child(1){animation-delay:.1s}.hero .stagger:nth-child(2){animation-delay:.24s}
+  .hero .stagger:nth-child(3){animation-delay:.38s}.hero .stagger:nth-child(4){animation-delay:.52s}
+  .hero .stagger:nth-child(5){animation-delay:.66s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:900px){
+    .bio-grid,.speaking .inner{grid-template-columns:1fr}
+    .bio-photo{max-width:360px}
+    .honors-list{columns:1}
+    .wr-grid{grid-template-columns:1fr 1fr}
+    .ess-grid{grid-template-columns:1fr;gap:0}
+  }
+  @media(max-width:768px){
+    body{font-size:16px}
+    .nav-links{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--card);flex-direction:column;justify-content:center;gap:2rem;padding:2rem;transform:translateX(100%);transition:transform .4s;box-shadow:-20px 0 60px rgba(27,26,23,.2)}
+    .nav-links.open{transform:translateX(0)}
+    .nav-links a{font-size:1rem}
+    .nav-toggle{display:flex}
+    .cf-nav.prev{left:1%}.cf-nav.next{right:1%}
+    .wr-grid{grid-template-columns:1fr}
+    .featured-inner,.foot-inner{flex-direction:column}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}.hero .stagger{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="var(--gold)" stroke-width="1"/><circle cx="20" cy="20" r="6" fill="var(--gold)" opacity=".85"/><g stroke="var(--gold)" stroke-width="1"><path d="M20 2v10M20 28v10M2 20h10M28 20h10M7.3 7.3l7 7M25.7 25.7l7 7M32.7 7.3l-7 7M14.3 25.7l-7 7"/></g></svg>
+    Farhana Qazi
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#books">Books</a>
+    <a href="#bio">Biography</a>
+    <a href="#writing">Writing</a>
+    <a href="#speaking">Speaking</a>
+    <a href="#newsletter" class="btic">Subscribe</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-mandala" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="var(--gold)" stroke-width="1"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="24"/><g><path d="M100 10v180M10 100h180M36 36l128 128M164 36L36 164"/><path d="M100 30 130 100 100 170 70 100Z"/><path d="M30 100 100 70 170 100 100 130Z"/></g></g></svg>
+  <div class="hero-inner">
+    <span class="eyebrow stagger">Scholar · Speaker · Storyteller</span>
+    <h1 class="stagger">Farhana <span class="it">Qazi</span></h1>
+    <p class="hero-lead stagger">Two decades spent listening to the women who survive war.</p>
+    <p class="hero-sub stagger">An American scholar and award-winning author writing on Kashmir, conflict, and the women the world overlooks — with compassion, courage, and unflinching honesty.</p>
+    <div class="hero-cta stagger">
+      <a href="#books" class="btn-solid">Explore the Books</a>
+      <a href="#bio" class="btn-ghost">Read her story</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</header>
+
+<section class="featured">
+  <div class="featured-inner">
+    <span class="lbl">Featured in</span>
+    <div class="marks">
+      <span>Marie Claire</span><span>NPR</span><span>The New York Times</span><span>CNN</span><span>Al Jazeera</span><span>BBC</span><span>C-SPAN</span><span>PBS</span><span>MSNBC</span><span>CBC</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="books">
+  <div class="inner">
+    <div class="books-head reveal">
+      <span class="eyebrow">The Books</span>
+      <h2 class="display">Four books on love, loss, and survival.</h2>
+      <p>Drag, tap a cover, or use the arrows to move through the collection.</p>
+    </div>
+
+    <div class="cf-wrap reveal">
+      <div class="cf-stage" id="cfStage">
+        <div class="cf-item" data-i="0">
+          <div class="cover">
+            <div class="rc rc-secrets">
+              <svg class="arch" viewBox="0 0 120 66"><path d="M6 64 V32 A54 54 0 0 1 114 32 V64" fill="none" stroke="#c8662f" stroke-width="2.5"/></svg>
+              <div class="tt">SECRETS<br>OF THE<br>KASHMIR VALLEY</div>
+              <div class="ss">A STORY OF LOVE, LOSS &amp; COURAGE</div>
+              <svg class="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#d8a838"/><circle cx="20" cy="20" r="14" fill="none" stroke="#8a6a1e" stroke-width="1"/><text x="20" y="23" font-size="6" fill="#5a4410" text-anchor="middle" font-family="serif">FINALIST</text></svg>
+              <div class="ca">FARHANA QAZI</div>
+            </div>
+            <img class="cover-img" src="secrets-of-the-kashmir-valley.jpg" alt="Secrets of the Kashmir Valley" onerror="this.style.display='none'">
+            <span class="gl"></span>
+          </div>
+        </div>
+        <div class="cf-item" data-i="1">
+          <div class="cover">
+            <div class="rc rc-untold">
+              <div class="u1">Untold Truths</div>
+              <div class="u2">OF THE KASHMIR VALLEY</div>
+              <div class="ca">FARHANA QAZI</div>
+              <div class="aw">WINNER OF THE 21ST CENTURY LEADER AWARD</div>
+            </div>
+            <img class="cover-img" src="untold-truths-of-the-kashmir-valley.jpg" alt="Untold Truths of the Kashmir Valley" onerror="this.style.display='none'">
+            <span class="gl"></span>
+          </div>
+        </div>
+        <div class="cf-item" data-i="2">
+          <div class="cover">
+            <div class="rc rc-kashmir">
+              <div class="moon"></div>
+              <svg class="mtn" viewBox="0 0 120 70" preserveAspectRatio="none"><path d="M0 70 L20 40 L38 56 L58 30 L78 54 L98 38 L120 62 L120 70Z" fill="#0f2a20"/><path d="M0 70 L26 52 L48 64 L70 46 L92 62 L120 50 L120 70Z" fill="#0a1f17"/></svg>
+              <div class="kt">KASHMIR<br>IS HEAVEN<br>ENOUGH</div>
+              <div class="kp">poems</div>
+              <div class="ca" style="margin-top:0">FARHANA QAZI</div>
+            </div>
+            <img class="cover-img" src="kashmir-is-heaven-enough.jpg" alt="Kashmir Is Heaven Enough" onerror="this.style.display='none'">
+            <span class="gl"></span>
+          </div>
+        </div>
+        <div class="cf-item" data-i="3">
+          <div class="cover">
+            <div class="rc rc-invisible">
+              <div class="it2">INVISIBLE<br>MARTYRS</div>
+              <div class="is">INSIDE THE SECRET WORLD<br>OF FEMALE ISLAMIC RADICALS</div>
+              <div class="ca">Farhana Qazi</div>
+            </div>
+            <img class="cover-img" src="invisible-martyrs.jpg" alt="Invisible Martyrs" onerror="this.style.display='none'">
+            <span class="gl"></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="cf-nav prev" id="cfPrev" aria-label="Previous book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="cf-nav next" id="cfNext" aria-label="Next book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="cf-dots" id="cfDots"></div>
+
+    <div class="cf-detail">
+      <div class="m" id="cfMeta"></div>
+      <h3 id="cfTitle"></h3>
+      <p id="cfDesc"></p>
+      <a class="btn-solid" id="cfBuy" href="#" target="_blank" rel="noopener">Where to buy</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="quote-inner reveal">
+    <span class="mark">"</span>
+    <blockquote>It is here, in paradise on earth, that I discovered the most memorable women.</blockquote>
+    <cite>From <b>Secrets of the Kashmir Valley</b></cite>
+  </div>
+</section>
+
+<section class="section" id="bio">
+  <div class="inner">
+    <div class="bio-grid">
+      <div class="bio-photo reveal">
+        <img src="farhana-qazi.jpg" alt="Farhana Qazi" onerror="this.parentElement.classList.add('noimg');this.remove()">
+      </div>
+      <div class="bio-body reveal">
+        <span class="eyebrow">Biography</span>
+        <p class="lead">Farhana Qazi is an American scholar, speaker, and award-winning author who has spent two decades studying how women struggle, sacrifice, and survive gendered war.</p>
+        <p>The first Muslim woman to work for the U.S. government's Counterterrorism Center, she went on to become an award-winning instructor for the U.S. military and a former Adjunct Professor at The George Washington University. Her books have won international awards and drawn the attention of American and British filmmakers.</p>
+        <p>She has appeared across CNN, BBC, NPR, Al Jazeera, and PBS, and has spoken at the United Nations, Oxford, and international security forums worldwide. Her work is rooted in compassionate understanding, careful policy, and a conscious effort to change people's lives.</p>
+        <p>A Southerner at heart, she grew up in Texas and is drawn to open fields, sweet tea, and anyone who says "bless your heart." Qazi is her late grandfather's name, taken with honor; her earlier work appeared under the name Farhana Ali.</p>
+        <p class="sig">We are all human. No matter where we live.</p>
+      </div>
+    </div>
+
+    <div class="honors reveal">
+      <div class="hh">Honors &amp; Awards</div>
+      <div class="honors-list">
+        <div class="ax"><b>21st Century Leader Award</b><span>National Committee on American Foreign Policy</span></div>
+        <div class="ax"><b>Benjamin Franklin Book Award — Silver</b><span>for Invisible Martyrs</span></div>
+        <div class="ax"><b>WIIS Blue Book Feature</b><span>Women in International Security</span></div>
+        <div class="ax"><b>Woman of the Year Circle</b><span>National Association of Professional Women</span></div>
+        <div class="ax"><b>Exceptional Instructor Awards</b><span>U.S. Department of Defense</span></div>
+        <div class="ax"><b>Featured at the International Spy Museum</b><span>Washington, D.C.</span></div>
+        <div class="ax"><b>Special Advisor &amp; Senior Associate Fellow</b><span>Nordic Counter Terrorism Network</span></div>
+        <div class="ax"><b>Distinguished Humanitarian Award</b><span>Southwestern University</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="writing">
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">Articles &amp; Interviews</span>
+      <h2 class="display">Selected writing.</h2>
+    </div>
+    <div class="wr-grid">
+      <a class="wr-card reveal" href="https://lightsteelblue-narwhal-615217.hostingersite.com/wp-content/uploads/2024/02/Dressed-to-Kill-Print-Article-Newsweek.com_.pdf" target="_blank" rel="noopener"><div><div class="wr-src">Newsweek</div><h3>Dressed to Kill</h3></div><span class="wr-more">Read <span>→</span></span></a>
+      <a class="wr-card reveal" href="https://nowheremag.com/2015/09/in-a-land-of-decay/" target="_blank" rel="noopener"><div><div class="wr-src">Nowhere Magazine</div><h3>In a Land of Decay</h3></div><span class="wr-more">Read <span>→</span></span></a>
+      <a class="wr-card reveal" href="https://www.academia.edu/10589334/The_Mujahidaat_Tracing_the_Early_Female_Warriors_of_Islam" target="_blank" rel="noopener"><div><div class="wr-src">Women, Gender &amp; Terrorism</div><h3>The Mujahidaat: Tracing the Early Female Warriors of Islam</h3></div><span class="wr-more">Read <span>→</span></span></a>
+      <a class="wr-card reveal" href="https://muse.jhu.edu/pub/1/article/528008" target="_blank" rel="noopener"><div><div class="wr-src">Social Research</div><h3>The History &amp; Evolution of Martyrdom in Defensive Jihad</h3></div><span class="wr-more">Read <span>→</span></span></a>
+      <a class="wr-card reveal" href="https://podcasts.apple.com/us/podcast/crisis-in-kashmir-with-farhana-qazi/id1323277290?i=1000485907110" target="_blank" rel="noopener"><div><div class="wr-src">Johns Hopkins Podcast</div><h3>Crisis in Kashmir</h3></div><span class="wr-more">Listen <span>→</span></span></a>
+      <a class="wr-card reveal" href="https://podcasts.apple.com/ie/podcast/the-radicalization-of-women-in-islam-an/id201680433?i=1000360949076" target="_blank" rel="noopener"><div><div class="wr-src">SpyCast</div><h3>The Radicalization of Women in Islam</h3></div><span class="wr-more">Listen <span>→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="essays">
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">From the Blog</span>
+      <h2 class="display">Essays &amp; dispatches.</h2>
+    </div>
+    <div class="ess-grid reveal">
+      <a class="ess" href="https://farhanaqazi.com/the-forever-war-in-kashmir-is-marked-by-shame-and-trauma/" target="_blank" rel="noopener"><div class="txt"><h3>The Forever War in Kashmir Is Marked by Shame and Trauma</h3><p>A place where suffering is psychological — and where I found the most memorable women.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/why-write-about-kashmir-2/" target="_blank" rel="noopener"><div class="txt"><h3>Why Write About Kashmir?</h3><p>Why write about a conflict the world treats as distant? The answer isn't obvious.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/how-many-people-have-to-die/" target="_blank" rel="noopener"><div class="txt"><h3>How Many People Have to Die?</h3><p>Asked on live TV: how many dead before the world acts? At least 100,000 in Kashmir.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/72-virgins-in-heaven-fact-or-fiction/" target="_blank" rel="noopener"><div class="txt"><h3>72 Virgins in Heaven: Fact or Fiction?</h3><p>I consulted Islamic scholars. The 72 virgins in Heaven is a myth — here's why.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/one-mother-tells-a-story-about-her-son-joining-isis/" target="_blank" rel="noopener"><div class="txt"><h3>One Mother Tells a Story About Her Son Joining ISIS</h3><p>A harrowing note from England: a mother whose son left to join the Islamic State.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/how-to-stop-girls-from-joining-the-islamic-state-isis/" target="_blank" rel="noopener"><div class="txt"><h3>How to Stop Girls from Joining the Islamic State</h3><p>A lecture on Islam isn't enough. Girls need love, support, and confidence.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/muslim-superheros-are-an-alternative-to-isis-and-terrorists/" target="_blank" rel="noopener"><div class="txt"><h3>Muslim Superheroes Are an Alternative to ISIS</h3><p>For children who lacked a hero, one innovator built an alternative to extremism.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/the-rise-of-far-right-extremism-in-america-is-a-worrisome-trend/" target="_blank" rel="noopener"><div class="txt"><h3>The Rise of Far-Right Extremism in America</h3><p>A worrisome trend of domestic terrorism, driven by divisive politics.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/the-bbc-television-drama-sensationalizes-the-muslim-female-terrorist/" target="_blank" rel="noopener"><div class="txt"><h3>The BBC Drama Sensationalizes the Muslim Female Terrorist</h3><p>The hit series "Bodyguard" opens on a female bomber — and gets it wrong.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/on-masked-men-hijackings-and-nightmares/" target="_blank" rel="noopener"><div class="txt"><h3>On Masked Men, Hijackings, and Nightmares</h3><p>The same nightmare for years — a hijacking — that haunted my government days.</p></div><span class="arw">→</span></a>
+      <a class="ess" href="https://farhanaqazi.com/have-you-seen-the-new-women-in-terrorism-thriller-the-kalifat/" target="_blank" rel="noopener"><div class="txt"><h3>Have You Seen the Terrorism Thriller "Kalifat"?</h3><p>A complex, carefully planned women-in-terrorism thriller that reads like a novel.</p></div><span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="inner">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Questions, Answered</span>
+      <h2 class="display">On faith, language, and women in war.</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item"><button class="faq-q">Why do you write in English?<span class="ic">+</span></button><div class="faq-a"><p>My father, a linguist, and my grandfather, who wrote me letters in English, gave me the language as a gift — a voice and a wider audience. My mother tongues are Punjabi and Urdu, but English became the natural home for my writing.</p></div></div>
+      <div class="faq-item"><button class="faq-q">When did you first publish?<span class="ic">+</span></button><div class="faq-a"><p>My first essay ran in the Austin American-Statesman when I was fifteen — travel writing about Pakistan, a country I was born in but had never lived in. Books, essays, poems, and short stories followed.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Why study women in war?<span class="ic">+</span></button><div class="faq-a"><p>My mother is a survivor of conflict who once prepared to fight for Kashmir, her ancestral homeland. She and my grandmother are the quiet reason I began studying women willing to die for a cause.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What are common myths about Islam?<span class="ic">+</span></button><div class="faq-a"><p>The biggest is that "jihad" means holy war. Its Arabic root, jahada, means struggle — the greatest being the personal struggle to do good and forbid evil. The Quran permits only defensive fighting and expressly forbids aggression. Violent extremists have misread, misunderstood, and misapplied the text.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do women have rights in Islam?<span class="ic">+</span></button><div class="faq-a"><p>Yes. At a time when women had none, Islam granted them the right to choose a spouse, inherit property, earn a living, and refuse a marriage. Abuses committed in Islam's name — honor killings, child marriage — come from men and man-made law, not scripture, which condemns oppression.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Are there 72 virgins in Paradise?<span class="ic">+</span></button><div class="faq-a"><p>No. The number 72 appears nowhere in the Quran, and the original Arabic word is closer to "raisin" or "closest companion" than "virgin." The myth traces to a single weak oral tradition — not scripture — yet few scholars have challenged it.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What is a fatwa?<span class="ic">+</span></button><div class="faq-a"><p>A non-binding legal opinion issued by a mufti — a scholar who has mastered the Quran, the hadith, Arabic, and legal precedent. No two fatwas are alike; one issued in Indonesia may be irrelevant to Muslims in Ireland.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section speaking" id="speaking">
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">Speaking</span>
+      <h2 class="display">Bringing human emotion into the study of conflict.</h2>
+      <div class="sp-body"><p>For years I've given hundreds of lectures at home and abroad — asking audiences to overcome conflict with love, courage, and compassion. Speaking availability is limited, but my team will work with your timeline and topic.</p></div>
+      <div class="sp-cta"><a href="#newsletter" class="btn-solid">Invite Farhana to Speak</a></div>
+    </div>
+    <div class="sp-list reveal">
+      <div class="row"><span class="dot"></span>The United Nations — New York &amp; Geneva</div>
+      <div class="row"><span class="dot"></span>Oxford University</div>
+      <div class="row"><span class="dot"></span>The U.S. Military &amp; Foreign Governments</div>
+      <div class="row"><span class="dot"></span>Fortune 500 Companies</div>
+      <div class="row"><span class="dot"></span>Security Forums — Dubai, Switzerland, London</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt news" id="newsletter">
+  <div class="inner reveal">
+    <p class="kk">Notes from Kashmir</p>
+    <h2 class="display">Join the newsletter.</h2>
+    <p>Essays on conflict and compassion, new writing, and upcoming events — sent now and then, never noise.</p>
+    <form class="news-form" onsubmit="return false;">
+      <input type="email" placeholder="Your email address" aria-label="Email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="fine">Powered by Substack. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="var(--gold-soft)" stroke-width="1"/><circle cx="20" cy="20" r="6" fill="var(--gold-soft)" opacity=".85"/><g stroke="var(--gold-soft)" stroke-width="1"><path d="M20 2v10M20 28v10M2 20h10M28 20h10M7.3 7.3l7 7M25.7 25.7l7 7M32.7 7.3l-7 7M14.3 25.7l-7 7"/></g></svg>
+        Farhana Qazi
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8.1a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zm6.2-8.3a1.1 1.1 0 11-2.3 0 1.1 1.1 0 012.3 0z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-6.6L6 22H2.9l7.5-8.6L2.6 2H9l4.5 6zM17.8 20.1h1.7L7.3 3.8H5.5z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 5.9V21h-4v-5.6c0-1.3 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-nav">
+      <a href="#books">Books</a><a href="#bio">Biography</a><a href="#writing">Writing</a><a href="#essays">Essays</a><a href="#speaking">Speaking</a><a href="#newsletter">Subscribe</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Farhana Qazi. All rights reserved.</span>
+    <span>Scholar · Speaker · Storyteller</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  function onScrollNav(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  onScrollNav();
+  window.addEventListener('scroll', onScrollNav, {passive:true});
+
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){ links.classList.toggle('open'); });
+  links.addEventListener('click', function(e){ if(e.target.tagName==='A') links.classList.remove('open'); });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement, ans = btn.nextElementSibling, open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null; });
+      if(!open){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    });
+  });
+
+  /* ---- coverflow carousel ---- */
+  var BOOKS = [
+    {t:"Secrets of the Kashmir Valley", m:"New Edition 2022 · 178 pages · Finalist, 2021 International Book Awards", d:"A true story from the world's most militarized zone, where Qazi meets the female protestors, activists, and survivors of a brutal war. Not a book about the politics of war, but the people living inside it.", u:"https://farhanaqazi.com/secrets-of-the-kashmir-valley/"},
+    {t:"Untold Truths of the Kashmir Valley", m:"2020 · 126 pages · Winner, 21st Century Leader Award", d:"A collection of true, emotional stories of Kashmiri women — their sacrifices, their struggles, and their will to survive another day of conflict. A voice for the voiceless of the forever war.", u:"https://farhanaqazi.com/untold-truths-of-the-kashmir-valley/"},
+    {t:"Kashmir Is Heaven Enough", m:"Poems · New Edition 2024 · 181 pages", d:"A book of poems set in a valley of blue rivers, saffron fields, and snow — and the political tragedy that haunts it. Verses that live in-between love, loss, and a longing for change.", u:"https://farhanaqazi.com/kashmir-is-heaven-enough/"},
+    {t:"Invisible Martyrs", m:"2018 · 216 pages · Benjamin Franklin Book Award, Silver", d:"An insider's view of what draws girls and women into radical movements — and how we keep them from that choice. Written by the first Muslim woman to work for the U.S. Counterterrorism Center.", u:"https://farhanaqazi.com/invisible-martyrs/"}
+  ];
+  var stage = document.getElementById('cfStage');
+  var items = Array.prototype.slice.call(stage.querySelectorAll('.cf-item'));
+  var n = items.length, active = 0;
+  var dotsWrap = document.getElementById('cfDots');
+  var elMeta = document.getElementById('cfMeta'), elTitle = document.getElementById('cfTitle'), elDesc = document.getElementById('cfDesc'), elBuy = document.getElementById('cfBuy');
+  var isMobile = window.matchMedia('(max-width:768px)').matches;
+
+  for(var k=0;k<n;k++){ (function(idx){ var b=document.createElement('button'); b.className='cf-dot'; b.setAttribute('aria-label','Book '+(idx+1)); b.addEventListener('click',function(){ setActive(idx); }); dotsWrap.appendChild(b); })(k); }
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function layout(){
+    items.forEach(function(it,i){
+      var d = i - active;
+      if(d > n/2) d -= n;
+      if(d < -n/2) d += n;
+      var abs = Math.abs(d);
+      var tx = d * (isMobile ? 56 : 62);
+      var ry = -d * 40;
+      var tz = -abs * (isMobile ? 130 : 155);
+      var sc = 1 - abs*0.16;
+      var op = abs > 2 ? 0 : (1 - abs*0.34);
+      it.style.transform = 'translate(-50%,-50%) translateX('+tx+'%) translateZ('+tz+'px) rotateY('+ry+'deg) scale('+sc+')';
+      it.style.opacity = op;
+      it.style.zIndex = String(100 - abs);
+      it.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+      it.classList.toggle('active', d === 0);
+    });
+    dots.forEach(function(dt,i){ dt.classList.toggle('active', i === active); });
+    var b = BOOKS[active];
+    elMeta.textContent = b.m; elTitle.textContent = b.t; elDesc.textContent = b.d; elBuy.href = b.u;
+  }
+  function setActive(i){ active = (i % n + n) % n; layout(); }
+  function next(){ setActive(active+1); }
+  function prev(){ setActive(active-1); }
+
+  document.getElementById('cfNext').addEventListener('click', next);
+  document.getElementById('cfPrev').addEventListener('click', prev);
+  items.forEach(function(it,i){ it.addEventListener('click', function(){ if(!dragging && i !== active) setActive(i); }); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight') next();
+    else if(e.key === 'ArrowLeft') prev();
+  });
+
+  /* drag / swipe */
+  var startX = 0, dragging = false, moved = false;
+  stage.addEventListener('pointerdown', function(e){ dragging = true; moved = false; startX = e.clientX; });
+  window.addEventListener('pointermove', function(e){ if(dragging && Math.abs(e.clientX - startX) > 6) moved = true; });
+  window.addEventListener('pointerup', function(e){
+    if(!dragging) return;
+    var dx = e.clientX - startX;
+    dragging = false;
+    if(dx < -45) next();
+    else if(dx > 45) prev();
+    setTimeout(function(){ moved = false; }, 30);
+  });
+
+  window.addEventListener('resize', function(){
+    isMobile = window.matchMedia('(max-width:768px)').matches;
+    layout();
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(function(a){ a.style.maxHeight = a.scrollHeight + 'px'; });
+  });
+
+  layout();
+})();
+</script>
+</body>
+</html>
